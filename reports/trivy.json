@@ -3,16 +3,16 @@
   "Trivy": {
     "Version": "0.76.1"
   },
-  "ReportID": "01a24226-5ed4-7b8c-b2cd-5787c531025f",
-  "CreatedAt": "2026-12-04T17:42:20.628759725Z",
-  "ArtifactID": "sha256:3806ebc886e01838ff21fc6a006e9a7ea841c5e83a1273490d58059b7f2ef647",
+  "ReportID": "01a24239-a272-70ed-a8d1-d2ca1828cd14",
+  "CreatedAt": "2026-12-04T18:03:23.122063424Z",
+  "ArtifactID": "sha256:4464159297f40df56bb1eb5adc102625a83d670390fdc2e31c87e8e700998e26",
   "ArtifactName": ".",
   "ArtifactType": "repository",
   "Metadata": {
     "RepoURL": "https://github.com/santicardona0504/devops-final.git",
     "Branch": "main",
-    "Commit": "629e29704c3b1e40cbb22baaaad52d4bb4ceb783",
-    "CommitMsg": "feat: agregar Docker, seguridad y monitoreo",
+    "Commit": "bc591a443a07d7759b03ce6d581a0bd17e2fe02f",
+    "CommitMsg": "docs: completar documentacion del proyecto",
     "Author": "Santiago Cardona \u003cs.cardona7@utp.edu.co\u003e",
     "Committer": "Santiago Cardona \u003cs.cardona7@utp.edu.co\u003e"
   },
@@ -89,7 +89,7 @@
             "Name": "GitHub Security Advisory pip",
             "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
           },
-          "Fingerprint": "sha256:ff46905125a42157a3e89f2cf22ef5a9167489d920bda08d2485fbeb683d04a9",
+          "Fingerprint": "sha256:93d36c18f4946a89a33f97b9eef31be48f7d09bd7ba95481219fa16994b01f3e",
           "Title": "flask: Flask: Information disclosure via improper caching of session data",
           "Description": "Flask is a web server gateway interface (WSGI) web application framework. In versions 3.1.2 and below, when the session object is accessed, Flask should set the Vary: Cookie header., resulting in a Use of Cache Containing Sensitive Information vulnerability. The logic instructs caches not to cache the response, as it may contain information specific to a logged in user. This is handled in most cases, but some forms of access such as the Python in operator were overlooked. The severity and risk depend on the application being hosted behind a caching proxy that doesn't ignore responses with cookies, not setting a Cache-Control header to mark pages as private or non-cacheable, and accessing the session in a way that only touches keys without reading values or mutating the session. The issue has been fixed in version 3.1.3.",
           "Severity": "LOW",

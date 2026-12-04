@@ -62,30 +62,38 @@ else
     echo "Hadolint encontró advertencias o errores. Revisa reports/hadolint.json"
 fi
 
-# 6. Monitoreo
-{
-    echo "=================================="
-    echo "Monitoreo: $(date '+%Y-%m-%d %H:%M:%S')"
-    echo "=================================="
+# 6. Funcion de monitoreo
+monitorear() {
+    {
+        echo "=================================="
+        echo "Monitoreo: $(date '+%Y-%m-%d %H:%M:%S')"
+        echo "=================================="
 
-    echo "Estado de la API:"
-    curl -s -o /dev/null -w "HTTP %{http_code}\n" \
-        --max-time 10 http://localhost:8007/ || echo "API no responde"
+        echo "Estado de la API:"
+        curl -s -o /dev/null -w "HTTP %{http_code}\n" \
+            --max-time 10 http://localhost:8007/ || echo "API no responde"
 
-    echo ""
-    echo "Estado de los contenedores:"
-    docker inspect -f '{{.Name}}: {{.State.Status}}' \
-        est07_api est07_db 2>&1
+        echo ""
+        echo "Estado de los contenedores:"
+        docker inspect -f '{{.Name}}: {{.State.Status}}' \
+            est07_api est07_db 2>&1
 
-    echo ""
-    echo "Ultimos registros de la API:"
-    docker logs --tail 10 est07_api 2>&1
+        echo ""
+        echo "Ultimos registros de la API:"
+        docker logs --tail 10 est07_api 2>&1
 
-    echo ""
-    echo "Ultimos registros de PostgreSQL:"
-    docker logs --tail 10 est07_db 2>&1
+        echo ""
+        echo "Ultimos registros de PostgreSQL:"
+        docker logs --tail 10 est07_db 2>&1
 
-} >> monitoreo.log
+    } >> monitoreo.log
+}
+
+# Ejecutar monitoreo
+monitorear
+
+echo "Proceso finalizado."
+echo "Resultados guardados en reports/ y monitoreo.log"
 
 echo "Proceso finalizado."
 echo "Resultados guardados en reports/ y monitoreo.log"
