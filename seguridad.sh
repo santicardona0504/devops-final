@@ -54,9 +54,13 @@ ejecutar "trivy" trivy fs \
     --output reports/trivy.json .
 
 # 5. Hadolint
-ejecutar "hadolint" hadolint \
-    --format json \
-    Dockerfile
+echo "Ejecutando hadolint..."
+
+if hadolint --format json Dockerfile > reports/hadolint.json; then
+    echo "Hadolint finalizado correctamente."
+else
+    echo "Hadolint encontró advertencias o errores. Revisa reports/hadolint.json"
+fi
 
 # 6. Monitoreo
 {
